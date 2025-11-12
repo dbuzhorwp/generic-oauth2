@@ -66,10 +66,12 @@ export class WebUtils {
       encodeURIComponent(options.redirectUrl) +
       '&';
     body += encodeURIComponent('code') + '=' + encodeURIComponent(code) + '&';
-    body +=
-      encodeURIComponent('code_verifier') +
-      '=' +
-      encodeURIComponent(options.pkceCodeVerifier);
+    if (options.pkceEnabled) {
+      body +=
+        encodeURIComponent('code_verifier') +
+          '=' +
+          encodeURIComponent(options.pkceCodeVerifier);
+    }
     return body;
   }
 
